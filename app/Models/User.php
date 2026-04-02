@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relation\HasMany;
+use App\Models\Contact;
 
 class User extends Model
 {
@@ -14,4 +16,9 @@ class User extends Model
     protected $keyType = "int";
     public $incrementing = true;
     public $timestamps = true;
+
+    public function contacts(): HasMany
+    {
+        return $this->hasMany(Contact::class, "user_id", "id");
+    }
 }
