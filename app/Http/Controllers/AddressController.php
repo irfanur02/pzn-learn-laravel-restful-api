@@ -83,4 +83,16 @@ class AddressController extends Controller
 
         return new AddressResource($address);
     }
+
+    public function delete($idContact, $idAddress): JsonResponse
+    {
+        $user = Auth::user();
+        $contact = $this->getContact($user, $idContact);
+        $address = $this->getAddress($contact, $idAddress);
+        $address->delete();
+
+        return response()->json([
+            'data' => true
+        ])->setStatusCode(200);
+    }
 }
